@@ -1,6 +1,7 @@
 import pygame
 from circleshape import CircleShape
 from constants import *
+from shot import Shot
 
 class Player(CircleShape):
     def __init__(self, x, y):
@@ -45,3 +46,12 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             # Move backward by reversing the delta time
             self.move(-dt)
+
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
+    def shoot(self):
+        shot = Shot(self.position.x, self.position.y)
+        # Use (0, 1) because that is the "forward" direction in your triangle method
+        velocity = pygame.Vector2(0, 1).rotate(self.rotation)
+        shot.velocity = velocity * PLAYER_SHOOT_SPEED
